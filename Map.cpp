@@ -18,6 +18,9 @@ Map::~Map() {
 
 void Map::initializeGrid() {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
+
+    grid.resize(gridWidth, std::vector<Cell*>(gridHeight, nullptr));
+    
     for (int x = 0; x < gridWidth; ++x) {
         for (int y = 0; y < gridHeight; ++y) {
             int k = std::rand() % 2;
