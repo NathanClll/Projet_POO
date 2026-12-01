@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <SFML/Graphics.hpp>
+#include "Cell.hpp"
 #pragma once
 
 class Map {
@@ -8,6 +9,7 @@ class Map {
         const int cellSize;
         const int gridWidth;
         const int gridHeight;
+    protected:
         std::vector<std::vector<Cell*>> grid;
     public:
         Map(int cellsize, int gridWidth, int gridHeight);
@@ -15,3 +17,4 @@ class Map {
         void initializeGrid();
         void renderGrid(sf::RenderWindow &window);
 };
+
