@@ -16,5 +16,8 @@ class Map {
         ~Map();
         void initializeGrid();
         void renderGrid(sf::RenderWindow &window);
+        int getCellSize() const { return cellSize; }
+        int getGridWidth() const { return gridWidth; }
+        int getGridHeight() const { return gridHeight; }
 };
 

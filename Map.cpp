@@ -1,7 +1,10 @@
 #include "Map.hpp"
+#include "AliveCell.hpp"
+#include "DeadCell.hpp"
 
 Map::Map(int cellsize, int gridWidth, int gridHeight) : cellSize(cellsize), gridWidth(gridWidth), gridHeight(gridHeight) {
     std::vector<std::vector<Cell*>> grid(gridWidth, std::vector<Cell*>(gridHeight));
+    
 }
 
 Map::~Map() {
@@ -17,7 +20,18 @@ void Map::initializeGrid() {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
     for (int x = 0; x < gridWidth; ++x) {
         for (int y = 0; y < gridHeight; ++y) {
-            grid[x][y] = std::rand() % 2;  
+            int k = std::rand() % 2;
+            switch (k)
+            {
+            case 0:
+                grid[x][y] = new DeadCell(); 
+                break;
+            
+            case 1:
+                grid[x][y] = new AliveCell(); 
+                break;
+            }
+             
         }
     }
 }
@@ -31,7 +45,7 @@ void Map::renderGrid(sf::RenderWindow &window) {
 
     for (int x = 0; x < gridWidth; ++x) {
         for (int y = 0; y < gridHeight; ++y) {
-            if (grid[x][y] == 1) {
+            if (dynamic_cast<AliveCell*>(grid[x][y])) {
                 cell.setPosition(sf::Vector2f(
                     static_cast<float>(x * cellSize),
                     static_cast<float>(y * cellSize)
@@ -42,3 +56,4 @@ void Map::renderGrid(sf::RenderWindow &window) {
     }
     window.display();
 }
+
