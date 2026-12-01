@@ -2,6 +2,11 @@
 #include <vector>
 #include <SFML/Graphics.hpp>
 #include "Cell.hpp"
+#include <vector>
+#include <optional>
+#include <ctime>
+#include <cstdlib>
+#include <iostream>
 #pragma once
 
 class Map {

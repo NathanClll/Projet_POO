@@ -1,10 +1,14 @@
 #include "Map.hpp"
 #include "AliveCell.hpp"
 #include "DeadCell.hpp"
+#include <vector>
+#include <optional>
+#include <ctime>
+#include <cstdlib>
+#include <iostream>
 
-Map::Map(int cellsize, int gridWidth, int gridHeight) : cellSize(cellsize), gridWidth(gridWidth), gridHeight(gridHeight) {
-    std::vector<std::vector<Cell*>> grid(gridWidth, std::vector<Cell*>(gridHeight));
-    
+Map::Map(int cellsize_, int gridWidth_, int gridHeight_) : cellSize(cellsize_), gridWidth(gridWidth_), gridHeight(gridHeight_) {
+    grid.resize(gridWidth, std::vector<Cell*>(gridHeight, nullptr));
 }
 
 Map::~Map() {
