@@ -1,13 +1,14 @@
 #include <iostream>
 #include <vector>
+#include <SFML/Graphics.hpp>
 #pragma once
 
 class Map {
     private:
-        int cellSize; const
-        int gridWidth; const 
-        int gridHeight; const
-        std::vector<std::vector<Cell*>> grid; const
+        const int cellSize;
+        const int gridWidth;
+        const int gridHeight;
+        std::vector<std::vector<Cell*>> grid;
     public:
         Map(int cellsize, int gridWidth, int gridHeight);
         ~Map();
