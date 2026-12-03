@@ -1,0 +1,19 @@
+flowchart TD
+    A([Début updateCellState]) --> B[Initialiser nbVivants = 0]
+    B --> C{Tant qu'il y a des voisins à parcourir}
+    C -- Oui --> D{Si voisin.getCellState == Alive }
+    D -- Oui --> E[nbVivants++]
+    D -- Non --> C
+    E --> C
+
+    C -- Non --> F{Si cell.getCellState == Alive}
+    F -- Oui --> G{Si nbVivants == 2 ou nbVivants == 3 }
+    G -- Oui --> H[Nouvel état = Alive]
+    G -- Non --> I[Nouvel état = Dead]
+
+    F -- Non --> J{Si nbVivants == 3}
+    J -- Oui --> H
+    J -- Non --> I
+
+    H --> K([Retourner nouvel état])
+    I --> K

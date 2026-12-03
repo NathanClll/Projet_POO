@@ -1,0 +1,16 @@
+flowchart TD
+    A([Début getVoisins x, y]) --> B[Créer liste vide voisins]
+    B --> C[Initialiser vois_x = -1]
+    C --> D{tant que vois_x<=x+1}
+    D -- Non --> M([Retourner voisins])
+    D --> E[Initialiser vois_y = -1]
+    E --> F{tant que vois_y<=y+1}
+    F -- Non --> L[vois_x++]
+    L --> D
+    F -- Oui --> G{Si vois_x == x et vois_y == y}
+    G -- Oui --> I[vois_y++]
+    I --> F
+    G --Non--> H{si vois_x >= 0 ou vois_x < gridHeight ou vois_y >= 0 ou vois_y < gridWidth }
+    H -- Non --> I
+    H -- Oui --> K[Ajouter vois_x, vois_y à voisins]
+    K --> I
