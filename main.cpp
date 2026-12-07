@@ -14,6 +14,7 @@
 
 int main() {
     NS_SVC::GameOfLife gameOfLife;
+    NS_IHM::RenderGrid affichage;
     
     sf::RenderWindow window(
         sf::VideoMode(sf::Vector2u(
@@ -24,10 +25,8 @@ int main() {
     );
     
 
-    
-    gameOfLife.getGrid().initializeGrid();
-
-
+    sf::Clock clock;
+    const sf::Time stepTime = sf::milliseconds(300);
     while (window.isOpen()) {
         while (const std::optional event = window.pollEvent()) {
             if (event->is<sf::Event::Closed>()) {
@@ -35,10 +34,10 @@ int main() {
             }
         }
 
-        gameOfLife.update();
-        std::cout << "Iteration completed." << std::endl;
-
-        NS_IHM::RenderGrid affichage;
+        if (clock.getElapsedTime() >= stepTime) {
+            gameOfLife.update();
+            clock.restart();
+        }
         
         
         window.clear();
@@ -46,9 +45,6 @@ int main() {
         affichage.setRenderGrid(window, gameOfLife.getGrid());
 
         window.display();
-        
-        sf::sleep(sf::milliseconds(10000));
-
 
     }
     

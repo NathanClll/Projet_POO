@@ -17,7 +17,7 @@ NS_Composants::CellState NS_SVC::ConwayRule::getNewCellState(int aliveNeighbors,
         break;
     
     case NS_Composants::CellState::Dead:
-        if(aliveNeighbors >=3){
+        if(aliveNeighbors ==3){
             return NS_Composants::CellState::Alive;
         }else{
             return NS_Composants::CellState::Dead;

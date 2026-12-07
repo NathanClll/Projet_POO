@@ -9,7 +9,7 @@
 
 NS_SVC::GameOfLife::GameOfLife(){
     rule = new NS_SVC::ConwayRule();
-    grid = new NS_Composants::BasicGrid(3, 3);
+    grid = new NS_Composants::BasicGrid(80, 80);
     grid->initializeGrid();
     renderGrid = new NS_IHM::RenderGrid();
 }
