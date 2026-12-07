@@ -12,6 +12,6 @@ std::string NS_SVC::serviceFichier::lire(const std::string& chemin){
     return this->fichier->lire(chemin);
 }
 
-void NS_SVC::serviceFichier::ecrire(const std::string& texte, const std::string& chemin){
-    this->fichier->ecrire(texte, chemin);
+void NS_SVC::serviceFichier::ecrire(const NS_Composants::Grid& grid, const std::string& chemin){
+    this->fichier->ecrire(grid, chemin);
 }

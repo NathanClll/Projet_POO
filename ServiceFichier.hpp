@@ -17,6 +17,6 @@ namespace NS_SVC
         serviceFichier(void);
         ~serviceFichier(void);
         std::string lire(const std::string& chemin);
-        void ecrire(const std::string& iteration, const std::string& chemin);
+        void ecrire(const NS_Composants::Grid& grid, const std::string& chemin);
     };
 }

@@ -1,6 +1,7 @@
 #pragma once
 #include <string>
 #include <fstream>
+#include "Grid.hpp"
 
 namespace NS_Composants
 {
@@ -11,6 +12,6 @@ namespace NS_Composants
         std::ofstream f_out;
     public:
         std::string lire(const std::string& chemin);
-        void ecrire(const std::string& texte, const std::string& chemin) const;
+        void ecrire(const NS_Composants::Grid& grid, const std::string& chemin);
     };
 }

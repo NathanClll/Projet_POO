@@ -1,8 +1,9 @@
 #include <SFML/Graphics.hpp>
 #include "Cell.hpp"
-#include "AliveCell.hpp"
-#include "DeadCell.hpp"
-#include "Map.hpp"
+#include "Grid.hpp"
+#include "BasicGrid.hpp"
+#include "RenderGrid.hpp"
+#include "GameOfLife.hpp"
 #include <vector>
 #include <optional>
 #include <ctime>
@@ -10,19 +11,24 @@
 #include <iostream>
 
 
+
 int main() {
-    Map map(10, 80, 80);
+    NS_Composants::BasicGrid grid(80, 80);
+    
+   
 
     sf::RenderWindow window(
         sf::VideoMode(sf::Vector2u(
-            static_cast<unsigned int>(map.getGridWidth() * map.getCellSize()),
-            static_cast<unsigned int>(map.getGridHeight() * map.getCellSize())
+            static_cast<unsigned int>(grid.getGridWidth() * grid.getCellSize()),
+            static_cast<unsigned int>(grid.getGridHeight() * grid.getCellSize())
         )),
         "Game of Life"
     );
+    
 
     
-    map.initializeGrid();
+    grid.initializeGrid();
+
 
     while (window.isOpen()) {
         while (const std::optional event = window.pollEvent()) {
@@ -31,9 +37,18 @@ int main() {
             }
         }
 
-        map.renderGrid(window);
+        NS_IHM::RenderGrid affichage;
+        
+        
+        window.clear();
 
-        sf::sleep(sf::milliseconds(100));
+        affichage.setRenderGrid(window, grid);
+
+        window.display();
+        
+        sf::sleep(sf::milliseconds(1000));
+
+
     }
 
     return 0;

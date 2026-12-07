@@ -1,25 +1,26 @@
 #include <iostream>
-#include <SFML/Graphics.hpp>
+#include <vector>
 #pragma once
 
-namespace NS_SVC {
-    enum class CellState {
-        Alive,
-        Dead
-    };
+namespace NS_Composants{
 
+enum class CellState {
+    Alive,
+    Dead
+};
 
-class Cell {
+class Cell{
     protected:
-    int AliveNeighborCount; 
-    CellState state;
-    public:
-    Cell(CellState state);
-    virtual ~Cell();
-    CellState getCellState() const;
-    void setCellState(CellState newState); 
-    int getAliveNeighborCount() const;
-    void setAliveNeighborCount(int AliveNeighborCount);
-}; 
-
+        
+        CellState state;
+        int AliveNeighborCount;
+    public :
+    Cell() = default;
+    Cell(CellState state, int aliveNeighborCount) : state(state), AliveNeighborCount(aliveNeighborCount) {}
+    virtual ~Cell() = default;
+    virtual CellState getCellState() const = 0;
+    virtual void setCellState(CellState newState) = 0;
+    virtual int getAliveNeighborCount() const = 0;
+    virtual void setAliveNeighborCount(int AliveNeighborCount) = 0;
+};
 }

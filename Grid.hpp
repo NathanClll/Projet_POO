@@ -1,32 +1,32 @@
 #include <iostream>
-#include <SFML/Graphics.hpp>
 #include <vector>
+#include "Cell.hpp"
+#include "Rules.hpp"
+#pragma once
 
-using namespace std;
+namespace NS_Composants{
+class Grid {
+protected:
+    const std::vector<std::pair<int, int>> neighbor = {{-1, -1}, {-1, 0}, {-1, 1}, {0, -1}, {0, 1}, {1, -1}, {1, 0}, {1, 1}};
+    const int cellSize;
+    const int gridWidth;
+    const int gridHeight;
+    std::vector<std::vector<NS_Composants::Cell*>> currentGrid;
+    std::vector<std::vector<NS_Composants::Cell*>> nextGrid;
+    std::vector<NS_Composants::Cell*> isGettingDelete;
 
-namespace NS_Composants { class Cell; }
-namespace NS_SVC { class Rules; }
-
-namespace NS_Composants {
-    class Grid{
-        protected:
-        const vector<pair<int,int>> neighbor;
-        const int cellSize;
-        const int gridWidth;
-        const int gridHeight;
-        vector<vector<Cell*>> currentGrid;
-        vector<vector<Cell*>> nextGrid;
-        vector<Cell*> isGettingDelete;
-        public:
-        Grid(int cellSize, int gridWidth, int gridHeight);
-        virtual ~Grid();
-        virtual void initializeGrid();
-        virtual void iterationGrid(const NS_SVC::Rules &rule);
-        virtual int getCellSize() const;
-        virtual int getGridWidth() const;
-        virtual int getGridHeight() const;
-        virtual Cell* getCell(int x, int y) const;
-        virtual vector<vector<Cell*>>& getGrid() const;
-    };
-
+public:
+    Grid() : cellSize(1), gridWidth(10), gridHeight(10) {};
+    Grid( int gridHeight, int gridWidth) : cellSize(1), gridWidth(gridWidth), gridHeight(gridHeight) {}
+    virtual ~Grid() = default;
+    virtual void initializeGrid() = 0;
+    virtual void iterationGrid(const NS_SVC::Rules &rule) = 0;
+    virtual int getCellSize() const = 0;
+    virtual int getGridWidth() const = 0;
+    virtual int getGridHeight() const = 0;
+    virtual NS_Composants::Cell* getCell(int x, int y) const = 0;
+    virtual const std::vector<std::vector<NS_Composants::Cell*>>& getGrid() const = 0;
+    virtual int getAliveNeighbor(int x, int y) const = 0;
+    
+};
 }

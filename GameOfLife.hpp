@@ -1,6 +1,8 @@
 #pragma once
 #include <iostream>
 #include <SFML/Graphics.hpp>
+#include "Grid.hpp"
+#include "RenderGrid.hpp"
 
 namespace NS_Composants { class Grid; }
 namespace NS_IHM { class RenderGrid; }
@@ -18,8 +20,5 @@ namespace NS_SVC {
             GameOfLife();
             ~GameOfLife();
             void update();
-            NS_Composants::Grid getGrid() const ;
-            NS_IHM::RenderGrid getRenderGrid();
-            NS_SVC::Rules* getRule() const;
         };
     }
