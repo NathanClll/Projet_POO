@@ -5,9 +5,15 @@
 #include "BasicGrid.hpp"
 #include "RenderGrid.hpp"
 #include "Rules.hpp"
+#include "ConwayRule.hpp"
 
-NS_SVC::GameOfLife::GameOfLife()=default;
-NS_SVC::GameOfLife::~GameOfLife()=default;
+NS_SVC::GameOfLife::GameOfLife(){
+    rule = new NS_SVC::ConwayRule();
+    grid = new NS_Composants::BasicGrid(80, 80);
+    renderGrid = new NS_IHM::RenderGrid();
+}
+
+NS_SVC::GameOfLife::~GameOfLife(){}
 
 void NS_SVC::GameOfLife::update() {
     int iteration =0;
@@ -16,7 +22,7 @@ void NS_SVC::GameOfLife::update() {
         iteration++;
     }
 
-    
+
 }
 
 

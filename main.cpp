@@ -9,6 +9,7 @@
 #include <ctime>
 #include <cstdlib>
 #include <iostream>
+#include "ConwayRule.hpp"
 
 
 
@@ -29,6 +30,10 @@ int main() {
     
     grid.initializeGrid();
 
+    NS_SVC::GameOfLife game;
+
+    game.update();
+
 
     while (window.isOpen()) {
         while (const std::optional event = window.pollEvent()) {
@@ -47,7 +52,6 @@ int main() {
         window.display();
         
         sf::sleep(sf::milliseconds(1000));
-
 
     }
 
