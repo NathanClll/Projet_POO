@@ -1,8 +1,10 @@
-#include <SFML/Graphics.hpp>
+#include "Grid.hpp"
+#include "BasicGrid.hpp"
+#include "Rules.hpp"
+#include "ConwayRule.hpp"
 #include "Cell.hpp"
-#include "AliveCell.hpp"
-#include "DeadCell.hpp"
-#include "Map.hpp"
+#include "BasicCell.hpp"
+#include "GameOfLife.hpp"
 #include <vector>
 #include <optional>
 #include <ctime>
@@ -11,19 +13,20 @@
 
 
 int main() {
-    Map map(10, 80, 80);
-
+    NS_SVC::GameOfLife gameOfLife;
+    NS_IHM::RenderGrid affichage;
+    
     sf::RenderWindow window(
         sf::VideoMode(sf::Vector2u(
-            static_cast<unsigned int>(map.getGridWidth() * map.getCellSize()),
-            static_cast<unsigned int>(map.getGridHeight() * map.getCellSize())
+            static_cast<unsigned int>(gameOfLife.getGrid().getGridWidth() * gameOfLife.getGrid().getCellSize()),
+            static_cast<unsigned int>(gameOfLife.getGrid().getGridHeight() * gameOfLife.getGrid().getCellSize())
         )),
         "Game of Life"
     );
-
     
-    map.initializeGrid();
 
+    sf::Clock clock;
+    const sf::Time stepTime = sf::milliseconds(100);
     while (window.isOpen()) {
         while (const std::optional event = window.pollEvent()) {
             if (event->is<sf::Event::Closed>()) {
@@ -31,10 +34,19 @@ int main() {
             }
         }
 
-        map.renderGrid(window);
+        if (clock.getElapsedTime() >= stepTime) {
+            gameOfLife.update();
+            clock.restart();
+        }
+        
+        
+        window.clear();
 
-        sf::sleep(sf::milliseconds(100));
+        affichage.setRenderGrid(window, gameOfLife.getGrid());
+
+        window.display();
+
     }
-
+    
     return 0;
 }
