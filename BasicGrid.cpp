@@ -49,12 +49,15 @@ void NS_Composants::BasicGrid::iterationGrid(const NS_SVC::Rules &rule) {
     }
     for (int x = 0; x < gridWidth; ++x) {
         for (int y = 0; y < gridHeight; ++y) {
-            currentGrid[x][y]->setCellState(nextGrid[x][y]); 
+            if (currentGrid[x][y]->getCellState() != nextGrid[x][y]) {
+                currentGrid[x][y]->setCellState(nextGrid[x][y]);
+            }
         }
     }
     for (int x = 0; x < gridWidth; ++x) {
          for (int y = 0; y < gridHeight; ++y) {
-            currentGrid[x][y]->setAliveNeighborCount(getAliveNeighbor(x, y)); 
+            int neighborCount = getAliveNeighbor(x, y);
+            currentGrid[x][y]->setAliveNeighborCount(neighborCount);
         }
     }
 }
