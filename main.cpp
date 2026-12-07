@@ -13,7 +13,7 @@
 
 
 int main() {
-    NS_SVC::GameOfLife gameOfLife;
+    NS_SVC::GameOfLife gameOfLife = NS_SVC::GameOfLife("fichier.txt");
     NS_IHM::RenderGrid affichage;
     
     sf::RenderWindow window(
