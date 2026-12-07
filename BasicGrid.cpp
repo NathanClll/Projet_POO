@@ -14,7 +14,7 @@ void NS_Composants::BasicGrid::initializeGrid() {
     std::srand(static_cast<unsigned int>(std::time(nullptr)));
 
     currentGrid.resize(gridWidth, std::vector<Cell*>(gridHeight, nullptr));
-    nextGrid.resize(gridWidth, std::vector<Cell*>(gridHeight, nullptr));
+    nextGrid.resize(gridWidth, std::vector<NS_Composants::CellState>(gridHeight, NS_Composants::CellState::Dead));
     
     for (int x = 0; x < gridWidth; ++x) {
         for (int y = 0; y < gridHeight; ++y) {
@@ -44,13 +44,17 @@ void NS_Composants::BasicGrid::iterationGrid(const NS_SVC::Rules &rule) {
         for (int y = 0; y < gridHeight; ++y) {
             NS_Composants::CellState currentState = currentGrid[x][y]->getCellState();
             NS_Composants::CellState newState = rule.getNewCellState(currentGrid[x][y]->getAliveNeighborCount(), currentState);
-
-            if (currentState != newState) {
-                nextGrid[x][y] = new BasicCell(newState, nextGrid[x][y]->getAliveNeighborCount());
-                isGettingDelete.push_back(currentGrid[x][y]);
-            }else{
-                nextGrid[x][y] = currentGrid[x][y];
-            }
+            nextGrid[x][y] = newState;
+        }
+    }
+    for (int x = 0; x < gridWidth; ++x) {
+        for (int y = 0; y < gridHeight; ++y) {
+            currentGrid[x][y]->setCellState(nextGrid[x][y]); 
+        }
+    }
+    for (int x = 0; x < gridWidth; ++x) {
+         for (int y = 0; y < gridHeight; ++y) {
+            currentGrid[x][y]->setAliveNeighborCount(getAliveNeighbor(x, y)); 
         }
     }
 }

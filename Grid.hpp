@@ -12,8 +12,7 @@ protected:
     const int gridWidth;
     const int gridHeight;
     std::vector<std::vector<NS_Composants::Cell*>> currentGrid;
-    std::vector<std::vector<NS_Composants::Cell*>> nextGrid;
-    std::vector<NS_Composants::Cell*> isGettingDelete;
+    std::vector<std::vector<NS_Composants::CellState>> nextGrid;
 
 public:
     Grid() : cellSize(1), gridWidth(10), gridHeight(10) {};
