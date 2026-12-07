@@ -15,8 +15,8 @@ protected:
     std::vector<std::vector<NS_Composants::CellState>> nextGrid;
 
 public:
-    Grid() : cellSize(15), gridWidth(10), gridHeight(10) {};
-    Grid( int gridHeight, int gridWidth) : cellSize(15), gridWidth(gridWidth), gridHeight(gridHeight) {}
+    Grid() : cellSize(10), gridWidth(10), gridHeight(10) {};
+    Grid( int gridHeight, int gridWidth) : cellSize(10), gridWidth(gridWidth), gridHeight(gridHeight) {}
     virtual ~Grid() = default;
     virtual void initializeGrid() = 0;
     virtual void iterationGrid(const NS_SVC::Rules &rule) = 0;

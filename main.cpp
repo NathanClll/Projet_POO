@@ -26,7 +26,7 @@ int main() {
     
 
     sf::Clock clock;
-    const sf::Time stepTime = sf::milliseconds(300);
+    const sf::Time stepTime = sf::milliseconds(100);
     while (window.isOpen()) {
         while (const std::optional event = window.pollEvent()) {
             if (event->is<sf::Event::Closed>()) {

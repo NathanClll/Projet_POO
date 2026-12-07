@@ -9,19 +9,15 @@
 
 NS_SVC::GameOfLife::GameOfLife(){
     rule = new NS_SVC::ConwayRule();
-    grid = new NS_Composants::BasicGrid(80, 80);
+    grid = new NS_Composants::BasicGrid(120, 120);
     grid->initializeGrid();
     renderGrid = new NS_IHM::RenderGrid();
 }
 NS_SVC::GameOfLife::~GameOfLife()=default;
 
 void NS_SVC::GameOfLife::update() {
-    int iteration =0;
-    while (iteration < 40) {
-        grid->iterationGrid(*rule);
-        iteration++;
-    }
 
+    grid->iterationGrid(*rule);
     
 }
 
