@@ -3,9 +3,9 @@
 #include "Rules.hpp"
 #include "ConwayRule.hpp"
 #include "Cell.hpp"
-
+#include <SFML/Graphics.hpp>
 #include "BasicCell.hpp"
-
+#include <algorithm>
 #include "GameOfLife.hpp"
 #include <vector>
 #include <optional>
@@ -31,18 +31,30 @@ int main() {
     );
     
 
-
+    int temp_clock= 100;
     sf::Clock clock;
-    const sf::Time stepTime = sf::milliseconds(100);
+
     while (window.isOpen()) {
         while (const std::optional event = window.pollEvent()) {
             if (event->is<sf::Event::Closed>()) {
                 window.close();
             }
+        
+
+    
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q)) {
+            window.close();
+        } else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) {
+            temp_clock += 10;
+            std::cout << "délai itération : " << temp_clock << std::endl;
+        } else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down)) {
+            temp_clock = std::max(1, temp_clock - 10);
+            std::cout << "délai itération : " << temp_clock << " ms" << std::endl;
         }
+        }
+        
 
-
-        if (clock.getElapsedTime() >= stepTime) {
+        if (clock.getElapsedTime() >= sf::milliseconds(temp_clock)) {
             gameOfLife.update();
             clock.restart();
         }
