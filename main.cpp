@@ -3,16 +3,22 @@
 #include "Rules.hpp"
 #include "ConwayRule.hpp"
 #include "Cell.hpp"
+
 #include "BasicCell.hpp"
+
 #include "GameOfLife.hpp"
 #include <vector>
 #include <optional>
 #include <ctime>
 #include <cstdlib>
 #include <iostream>
+#include "ConwayRule.hpp"
+
 
 
 int main() {
+
+
     NS_SVC::GameOfLife gameOfLife = NS_SVC::GameOfLife("fichier.txt");
     NS_IHM::RenderGrid affichage;
     
@@ -25,6 +31,7 @@ int main() {
     );
     
 
+
     sf::Clock clock;
     const sf::Time stepTime = sf::milliseconds(100);
     while (window.isOpen()) {
@@ -34,17 +41,21 @@ int main() {
             }
         }
 
+
         if (clock.getElapsedTime() >= stepTime) {
             gameOfLife.update();
             clock.restart();
         }
+
         
         
         window.clear();
 
+
         affichage.setRenderGrid(window, gameOfLife.getGrid());
 
         window.display();
+
 
     }
     
