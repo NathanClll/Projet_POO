@@ -13,6 +13,7 @@ namespace NS_Composants
         std::ofstream f_out;
     public:
         std::vector<std::string> lire(const std::string& chemin);
+        std::string lire_resultat(const std::string& chemin);
         void ecrire(const NS_Composants::Grid& grid, const std::string& chemin);
     };
 }

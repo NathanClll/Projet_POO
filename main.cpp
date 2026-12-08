@@ -17,11 +17,13 @@
 
 
 int main() {
+    std::string fichier_source;
+    std::cout<<"Entrer le chemin du fichier (Ici, seulement {nom_du_fichier}.txt marche) : "<<std::endl;
+    std::cin>>fichier_source;
 
-
-    NS_SVC::GameOfLife gameOfLife = NS_SVC::GameOfLife("fichier.txt");
+    NS_SVC::GameOfLife gameOfLife = NS_SVC::GameOfLife(fichier_source);
     NS_IHM::RenderGrid affichage;
-    
+    std::cout<<"Faire flèche du haut pour ralentir le temps entre chaque itération et flèche du bas pour l'accélérer ! "<<std::endl;
     sf::RenderWindow window(
         sf::VideoMode(sf::Vector2u(
             static_cast<unsigned int>(gameOfLife.getGrid().getGridWidth() * gameOfLife.getGrid().getCellSize()),
@@ -31,36 +33,36 @@ int main() {
     );
     
 
-    int temp_clock= 100;
+    int temp_clock= 100;//temps de base entre chaque itération
     sf::Clock clock;
 
     while (window.isOpen()) {
         while (const std::optional event = window.pollEvent()) {
             if (event->is<sf::Event::Closed>()) {
-                window.close();
+                window.close(); //fermer la simulation
             }
         
 
     
         if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q)) {
-            window.close();
+            window.close(); // fermer la simulation si on appuie sur la touche Q
         } else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up)) {
-            temp_clock += 10;
+            temp_clock += 10; // Augmenter le temps entre chaque itération
             std::cout << "délai itération : " << temp_clock << std::endl;
         } else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down)) {
-            if(temp_clock-10 <1){
+            if(temp_clock-10 <1){ // réduire le temps entre chaque itération(limité à 1ms)
                 temp_clock =1;
             }else{
                 temp_clock-=10;
             }
-            std::cout << "délai itération : " << temp_clock << " ms" << std::endl;
+            std::cout << "délai itération : " << temp_clock<< std::endl;
         }
         }
         
 
         if (clock.getElapsedTime() >= sf::milliseconds(temp_clock)) {
-            gameOfLife.update();
-            clock.restart();
+            gameOfLife.update(); //update la grille à chaque fois que le temps est écoulé
+            clock.restart();//redémarre le timer
         }
 
         
@@ -68,7 +70,7 @@ int main() {
         window.clear();
 
 
-        affichage.setRenderGrid(window, gameOfLife.getGrid());
+        affichage.setRenderGrid(window, gameOfLife.getGrid());//affichage de la nouvelle grille
 
         window.display();
 

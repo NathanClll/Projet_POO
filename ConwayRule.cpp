@@ -9,10 +9,10 @@ NS_Composants::CellState NS_SVC::ConwayRule::getNewCellState(int aliveNeighbors,
     switch (state)
     {
     case NS_Composants::CellState::Alive:
-        if(aliveNeighbors==2 ||aliveNeighbors ==3){
+        if(aliveNeighbors==2 ||aliveNeighbors ==3){//Si cellule vivante et qu'elle a 2 ou 3 voisins elle reste vivante
             return NS_Composants::CellState::Alive;
         }else{
-            return NS_Composants::CellState::Dead;
+            return NS_Composants::CellState::Dead;// sinon elle meurt
         }
         break;
     
@@ -20,12 +20,12 @@ NS_Composants::CellState NS_SVC::ConwayRule::getNewCellState(int aliveNeighbors,
 
         if(aliveNeighbors ==3){
 
-            return NS_Composants::CellState::Alive;
+            return NS_Composants::CellState::Alive;//Si la cellule morte a exactement 3 voisins elle devient vivante
         }else{
-            return NS_Composants::CellState::Dead;
+            return NS_Composants::CellState::Dead;//sinon elle meurt
         }
         break;
-        default:
+        default://Au cas ou meme si c est pas vraiment utile (état par défaut = mort)
             return NS_Composants::CellState::Dead;
     }
     
