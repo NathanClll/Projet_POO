@@ -20,7 +20,7 @@ void NS_IHM::RenderGrid:: setRenderGrid(sf::RenderWindow &window, const NS_Compo
     for (int x = 0; x < grid.getGridWidth(); ++x) {
         for (int y = 0; y < grid.getGridHeight(); ++y) {
             if (grid.getCell(x, y)->getCellState()==NS_Composants::CellState::Alive) {
-                cell.setPosition(sf::Vector2f(
+                cell.setPosition(sf::Vector2f(//créer un carré blanc que si la cellule est vivant
                     static_cast<float>(x * grid.getCellSize()),
                     static_cast<float>(y * grid.getCellSize())
                 ));
