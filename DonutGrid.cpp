@@ -39,6 +39,28 @@ void NS_Composants::DonutGrid::initializeGrid() {
         }
 }
 
+void NS_Composants::DonutGrid::initializeGrid(const std::string& gridInfo) {
+    currentGrid.resize(gridWidth, std::vector<Cell*>(gridHeight, nullptr));
+    nextGrid.resize(gridWidth, std::vector<NS_Composants::CellState>(gridHeight, NS_Composants::CellState::Dead));
+
+    for (int x = 0; x < gridWidth; ++x) {
+        for (int y = 0; y < gridHeight; ++y) {
+            char cellChar = gridInfo[y * gridWidth + x];
+            if (cellChar == '1') {
+                currentGrid[x][y] = new BasicCell(NS_Composants::CellState::Alive, 0);
+            } else {
+                currentGrid[x][y] = new BasicCell(NS_Composants::CellState::Dead, 0);
+            }
+        }
+    }
+
+    for (int x = 0; x < gridWidth; ++x) {
+        for (int y = 0; y < gridHeight; ++y) {
+            currentGrid[x][y]->setAliveNeighborCount(getAliveNeighbor(x, y));
+        }
+    }
+}
+
 void NS_Composants::DonutGrid::iterationGrid(const NS_SVC::Rules &rule) {
     for (int x = 0; x < gridWidth; ++x) {
         for (int y = 0; y < gridHeight; ++y) {

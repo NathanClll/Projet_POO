@@ -48,7 +48,11 @@ int main() {
             temp_clock += 10;
             std::cout << "délai itération : " << temp_clock << std::endl;
         } else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down)) {
-            temp_clock = std::max(1, temp_clock - 10);
+            if(temp_clock-10 <1){
+                temp_clock =1;
+            }else{
+                temp_clock-=10;
+            }
             std::cout << "délai itération : " << temp_clock << " ms" << std::endl;
         }
         }

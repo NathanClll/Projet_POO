@@ -11,28 +11,25 @@
 std::vector<std::string> NS_Composants::ClFichier::lire(const std::string& chemin)
 {
     char c;
-    this->message.resize(4);
-    for(int i = 0; i < 4; ++i) {
-        this->message[i].clear();
-    }
+    this->message.resize(5);
+
     f_in.open(chemin.c_str(), std::ios::in | std::ios::binary);
     int i = 0;
-    while( i != 4){
-        while (f_in.get(c)&& c != '\r')
+    
+    while (i < 5 && f_in.get(c))
     {
-        if (c == '\r') {
-            continue;
+        if (i<4){
+            if (c == '\n') {
+                i++;
+                continue;
+            }else{
+                this->message[i] += c;
+            }
+        }else if(c == '0'||c == '1'){
+            this->message[4] += c;
         }
-        if (c == '\n') {
-            i++;
-            continue;
-        }else{
-            this->message[i] += c;
-        }
-        
     }
-    i++;
-    }
+    
     for(int i= 0;i<4;i++){
         std::cout<<message[i]<<std::endl;
     }
@@ -40,6 +37,8 @@ std::vector<std::string> NS_Composants::ClFichier::lire(const std::string& chemi
     f_in.close();
     return this->message;
 }
+
+
 
 void NS_Composants::ClFichier::ecrire(const NS_Composants::Grid& grid, const std::string& chemin)
 {

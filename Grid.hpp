@@ -21,6 +21,7 @@ public:
     Grid( int gridHeight, int gridWidth) : cellSize(10), gridWidth(gridWidth), gridHeight(gridHeight) {}
     virtual ~Grid() = default;
     virtual void initializeGrid() = 0;
+    virtual void initializeGrid(const std::string& gridInfo) = 0;
     virtual void iterationGrid(const NS_SVC::Rules &rule) = 0;
     virtual int getCellSize() const = 0;
     virtual int getGridWidth() const = 0;

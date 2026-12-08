@@ -22,8 +22,8 @@ NS_SVC::GameOfLife::GameOfLife(){
 NS_SVC::GameOfLife::GameOfLife(std::string chemin) {
     fichier = new NS_SVC::ServiceFichier();
     std::vector<std::string> message = NS_SVC::ServiceFichier().lire(chemin);
-    if (message.size() < 4) {
-        std::cout << "Erreur : Pas de fichiers correctes (" << message.size() << " lignes lues)" << std::endl;
+    if (message.size() < 5) {
+        std::cout << "Erreur : Pas de fichiers correctes" << message.size() << std::endl;
         return;
     }
     
@@ -42,10 +42,17 @@ NS_SVC::GameOfLife::GameOfLife(std::string chemin) {
         std::cout << "Erreur : grille incorrecte (" << message[1] << ")" << std::endl;
         return;
     }
-    grid->initializeGrid();
+    
+    if(!message[4].empty()){
+        grid->initializeGrid(message[4]);
+    }else{
+        grid->initializeGrid();
+    }
+    
+    
     renderGrid = new NS_IHM::RenderGrid();
     if (this->grid == nullptr || this->rule == nullptr) {
-        std::cout << "Erreur : Échec de création du jeu (rule ou grid est NULL)" << std::endl;
+        std::cout << "Erreur initialisation pas bonne" << std::endl;
     }
     
 }

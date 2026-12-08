@@ -13,6 +13,7 @@ namespace NS_Composants{
         BasicGrid(int gridHeight, int gridWidth);
         ~BasicGrid() override = default;
         void initializeGrid() override;
+        void initializeGrid(const std::string& gridInfo) override;
         void iterationGrid(const NS_SVC::Rules &rule) override;
         int getCellSize() const override;
         int getGridWidth() const override;
