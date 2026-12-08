@@ -12,8 +12,9 @@ protected:
     const int gridWidth;
     const int gridHeight;
     std::vector<std::vector<NS_Composants::Cell*>> currentGrid;
-    std::vector<std::vector<NS_Composants::Cell*>> nextGrid;
-    std::vector<NS_Composants::Cell*> isGettingDelete;
+
+    std::vector<std::vector<NS_Composants::CellState>> nextGrid;
+
 
 public:
     Grid() : cellSize(10), gridWidth(10), gridHeight(10) {};
@@ -29,4 +30,6 @@ public:
     virtual int getAliveNeighbor(int x, int y) const = 0;
     
 };
+
 }
+
