@@ -18,6 +18,7 @@ namespace NS_SVC {
             NS_SVC::Rules* rule;
         public:
             GameOfLife();
+            GameOfLife(std::string chemin);
             ~GameOfLife();
             void update();
             NS_Composants::Grid& getGrid() const { return *grid; }

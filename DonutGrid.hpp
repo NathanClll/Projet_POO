@@ -2,6 +2,7 @@
 #include <vector>
 #include "Grid.hpp"
 #include "Rules.hpp"
+#include "Cell.hpp"
 #pragma once
 
 
@@ -9,8 +10,10 @@ namespace NS_Composants{
 class DonutGrid : public NS_Composants::Grid {
 public:
     DonutGrid() = default;
+    DonutGrid(int gridHeight, int gridWidth);
     ~DonutGrid() override = default;
     void initializeGrid() override;
+    void initializeGrid(const std::string& gridInfo) override;
     void iterationGrid(const NS_SVC::Rules &rule) override;
     int getCellSize() const override;
     int getGridWidth() const override;
