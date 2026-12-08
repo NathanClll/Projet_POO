@@ -91,6 +91,5 @@ int NS_Composants::BasicGrid::getAliveNeighbor(int x, int y) const {
             }
         }
     }
-    //std::cout << "Cell (" << x << ", " << y << ") has " << aliveNeighbors << " alive neighbors." << std::endl;
     return aliveNeighbors;
 }
