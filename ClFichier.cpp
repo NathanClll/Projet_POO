@@ -3,47 +3,58 @@
 #include <stdexcept>
 #include <iostream>
 #include <string>
+#include <vector>
+
 #include "Grid.hpp"
 
 
-std::string NS_Composants::ClFichier::lire(const std::string& chemin)
+std::vector<std::string> NS_Composants::ClFichier::lire(const std::string& chemin)
 {
     char c;
-    this->message.clear();
-    f_in.open(chemin.c_str(), std::ios::in | std::ios::binary);
-    
-    while (f_in.get(c))
-    {
-        this->message += c;
+    this->message.resize(4);
+    for(int i = 0; i < 4; ++i) {
+        this->message[i].clear();
     }
+    f_in.open(chemin.c_str(), std::ios::in | std::ios::binary);
+    int i = 0;
+    while( i != 4){
+        while (f_in.get(c)&& c != '\r')
+    {
+        if (c == '\r') {
+            continue;
+        }
+        if (c == '\n') {
+            i++;
+            continue;
+        }else{
+            this->message[i] += c;
+        }
+        
+    }
+    i++;
+    }
+    for(int i= 0;i<4;i++){
+        std::cout<<message[i]<<std::endl;
+    }
+    
     f_in.close();
     return this->message;
 }
 
 void NS_Composants::ClFichier::ecrire(const NS_Composants::Grid& grid, const std::string& chemin)
 {
-    for (int x = 0; x < grid.getGridWidth(); ++x) {
-        for (int y = 0; y < grid.getGridHeight(); ++y) {
-            if (dynamic_cast<NS_Composants::Cell*>(grid.getCell(x, y))) {
-                if(grid.getCell(x, y)->getCellState() == CellState::Alive) {
-                    std::string var ="1";
-                    std::ofstream flux(chemin.c_str());
-                    flux << var;
-                    flux.close();       
-                } else {
-                    std::string var ="0";
-                    std::ofstream flux(chemin.c_str());
-                    flux << var;
-                    flux.close();
-                }
-                
+    f_out.open(chemin.c_str(), std::ios::out | std::ios::trunc);
+    for (int y = 0; y < grid.getGridHeight(); ++y) {
+        for (int x = 0; x < grid.getGridWidth(); ++x) {
+            const NS_Composants::Cell* cell = grid.getCell(x, y);
+            if (cell != nullptr && cell->getCellState() == NS_Composants::CellState::Alive) {
+                f_out << '1';
             } else {
-                std::cout << "erreur: la cellule n'est pas de type Cell" << std::endl;
+                f_out << '0';
             }
-            std::ofstream flux(chemin.c_str());
-            flux << "/n";
-            flux.close();
         }
-        std::cout << std::endl;
+        f_out << '\n';
     }
+
+    f_out.close();
 }
