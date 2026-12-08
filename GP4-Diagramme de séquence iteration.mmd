@@ -1,0 +1,38 @@
+sequenceDiagram
+    participant M as main
+    participant GoL as GameOfLife
+    participant G as Grid
+    participant C as Cell
+    participant R as Rules<br/>(ConwayRule)
+    participant SF as ServiceFichier
+    participant CF as ClFichier
+    participant UI as RenderGrid
+
+    loop tant que la fenêtre est ouverte
+        opt délai écoulé (100 ms par défaut)
+            M->>GoL: update()
+            GoL->>G: iterationGrid(*rule)
+            Note over G,R: calculer sans rien modifier
+            loop pour chaque cellule
+                G->>C: getCellState(), getAliveNeighborCount()
+                G->>R: getNewCellState(voisines, état)
+                R-->>G: nouvel état, rangé dans nextGrid
+            end
+            Note over G,C: appliquer les nouveaux états
+            loop pour chaque cellule
+                G->>C: setCellState(nextGrid[x][y])
+            end
+            Note over G,C: recompter les voisines
+            loop pour chaque cellule
+                G->>G: getAliveNeighbor(x, y)
+                G->>C: setAliveNeighborCount(n)
+            end
+            GoL->>SF: ecrire(grid, "resultat.txt")
+            SF->>CF: ecrire(grid, "resultat.txt")
+            CF->>G: getCell(x, y)->getCellState()
+            Note over CF: le fichier est écrasé à chaque itération
+        end
+        M->>UI: setRenderGrid(window, grid)
+        UI->>G: getCell(x, y)->getCellState()
+        Note over UI: dessine les cellules vivantes
+    end

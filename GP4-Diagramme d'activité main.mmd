@@ -1,0 +1,54 @@
+stateDiagram-v2
+    state "Lire fichier.txt" as Lire
+    state "Erreur : fichier incorrect" as Err1
+    state "Créer la règle ConwayRule" as Regle
+    state "Créer une BasicGrid" as Basic
+    state "Créer une DonutGrid" as Donut
+    state "Erreur : grille incorrecte" as Err2
+    state "Remplir avec la grille du fichier" as Remplir
+    state "Remplir au hasard" as Hasard
+    state "Compter les voisines de chaque cellule" as Compter
+    state "Ouvrir la fenêtre SFML" as Fenetre
+    state "Fermer la fenêtre" as Fermer
+    state "Délai + 10 ms" as Plus
+    state "Délai - 10 ms (minimum 1 ms)" as Moins
+    state "Calculer l'itération suivante et écrire resultat.txt" as Iterer
+    state "Afficher la grille" as Afficher
+    state complet <<choice>>
+    state typeGrille <<choice>>
+    state grilleFournie <<choice>>
+    state ouverte <<choice>>
+    state touche <<choice>>
+    state delai <<choice>>
+
+    [] --> Lire
+    Lire --> complet
+    complet --> Err1 : moins de 5 éléments
+    Err1 --> []
+    complet --> Regle : fichier complet
+    Regle --> typeGrille
+    typeGrille --> Basic : BasicGrid
+    typeGrille --> Donut : DonutGrid
+    typeGrille --> Err2 : autre
+    Err2 --> []
+    Basic --> grilleFournie
+    Donut --> grilleFournie
+    grilleFournie --> Remplir : grille fournie
+    grilleFournie --> Hasard : pas de grille
+    Remplir --> Compter
+    Hasard --> Compter
+    Compter --> Fenetre
+    Fenetre --> ouverte
+    ouverte --> [] : fenêtre fermée
+    ouverte --> touche : fenêtre ouverte
+    touche --> Fermer : Q
+    Fermer --> ouverte
+    touche --> Plus : flèche haut
+    touche --> Moins : flèche bas
+    touche --> delai : aucune
+    Plus --> delai
+    Moins --> delai
+    delai --> Iterer : délai écoulé
+    delai --> Afficher : pas encore
+    Iterer --> Afficher
+    Afficher --> ouverte
