@@ -1,0 +1,153 @@
+classDiagram
+    namespace NS_IHM {
+        class RenderGrid {
+            +RenderGrid()
+            +~RenderGrid()
+            +setRenderGrid(sf::RenderWindow &window, const Grid &grid) void
+        }
+    }
+
+    namespace NS_SVC {
+        class ServiceFichier {
+            -ClFichier* fichier
+            -ServiceFichier(const ServiceFichier&)
+            -operator=(const ServiceFichier&) ServiceFichier&
+            +ServiceFichier()
+            +~ServiceFichier()
+            +lire(const string &chemin) vector~string~
+            +ecrire(const Grid &grid, const string &chemin) void
+        }
+
+        class GameOfLife {
+            -ServiceFichier* fichier
+            -Grid* grid
+            -RenderGrid* renderGrid
+            -Rules* rule
+            +GameOfLife()
+            +GameOfLife(string chemin)
+            +~GameOfLife()
+            +update() void
+            +getGrid() const Grid&
+        }
+
+        class Rules {
+            <<abstract>>
+            +Rules()
+            +virtual ~Rules()
+            +getNewCellState(int aliveNeighbors, CellState state) const virtual CellState = 0
+        }
+
+        class ConwayRule {
+            +ConwayRule()
+            +~ConwayRule() override
+            +getNewCellState(int aliveNeighbors, CellState state) const CellState override
+        }
+    }
+
+    namespace NS_Composants {
+        class CellState {
+            <<enumeration>>
+            Alive
+            Dead
+        }
+
+        class Cell {
+            <<abstract>>
+            #CellState state
+            #int AliveNeighborCount
+            +Cell()
+            +Cell(CellState state, int aliveNeighborCount)
+            +virtual ~Cell()
+            +getCellState() const virtual CellState = 0
+            +setCellState(CellState newState) virtual void = 0
+            +getAliveNeighborCount() const virtual int = 0
+            +setAliveNeighborCount(int AliveNeighborCount) virtual void = 0
+        }
+
+        class BasicCell {
+            +BasicCell()
+            +BasicCell(CellState state, int aliveNeighborCount)
+            +~BasicCell() override
+            +getCellState() const CellState override
+            +setCellState(CellState newState) void override
+            +getAliveNeighborCount() const int override
+            +setAliveNeighborCount(int count) void override
+        }
+
+        class Grid {
+            <<abstract>>
+            #const vector~pair~int,int~~ neighbor
+            #const int cellSize
+            #const int gridWidth
+            #const int gridHeight
+            #vector~vector~Cell*~~ currentGrid
+            #vector~vector~CellState~~ nextGrid
+            +Grid()
+            +Grid(int gridHeight, int gridWidth)
+            +virtual ~Grid()
+            +initializeGrid() virtual void = 0
+            +initializeGrid(const string &gridInfo) virtual void = 0
+            +iterationGrid(const Rules &rule) virtual void = 0
+            +getCellSize() const virtual int = 0
+            +getGridWidth() const virtual int = 0
+            +getGridHeight() const virtual int = 0
+            +getCell(int x, int y) const virtual Cell* = 0
+            +getGrid() const virtual vector~vector~Cell*~~& = 0
+            +getAliveNeighbor(int x, int y) const virtual int = 0
+        }
+
+        class BasicGrid {
+            +BasicGrid()
+            +BasicGrid(int gridHeight, int gridWidth)
+            +~BasicGrid() override
+            +initializeGrid() void override
+            +initializeGrid(const string &gridInfo) void override
+            +iterationGrid(const Rules &rule) void override
+            +getCellSize() const int override
+            +getGridWidth() const int override
+            +getGridHeight() const int override
+            +getCell(int x, int y) const Cell* override
+            +getGrid() const vector~vector~Cell*~~& override
+            +getAliveNeighbor(int x, int y) const int override
+        }
+
+        class DonutGrid {
+            +DonutGrid()
+            +DonutGrid(int gridHeight, int gridWidth)
+            +~DonutGrid() override
+            +initializeGrid() void override
+            +initializeGrid(const string &gridInfo) void override
+            +iterationGrid(const Rules &rule) void override
+            +getCellSize() const int override
+            +getGridWidth() const int override
+            +getGridHeight() const int override
+            +getCell(int x, int y) const Cell* override
+            +getGrid() const vector~vector~Cell*~~& override
+            +getAliveNeighbor(int x, int y) const int override
+        }
+
+        class ClFichier {
+            -vector~string~ message
+            -ifstream f_in
+            -ofstream f_out
+            +lire(const string &chemin) vector~string~
+            +ecrire(const Grid &grid, const string &chemin) void
+        }
+    }
+
+    Rules <|-- ConwayRule : Hérite
+    Cell <|-- BasicCell : Hérite
+    Grid <|-- BasicGrid : Hérite
+    Grid <|-- DonutGrid : Hérite
+
+    GameOfLife *-- Rules : Composition
+    GameOfLife *-- Grid : Composition
+    GameOfLife *-- RenderGrid : Composition
+    GameOfLife *-- ServiceFichier : Composition
+    ServiceFichier *-- ClFichier : Composition
+    Grid *-- Cell : Composition
+    Cell *-- CellState : Composition
+
+    Grid ..> Rules : Utilise
+    RenderGrid ..> Grid : Lit
+    ClFichier ..> Grid : Écrit
